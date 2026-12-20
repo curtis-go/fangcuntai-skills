@@ -1,0 +1,4 @@
+interface:
+  display_name: "方寸台 · 记账与对账"
+  short_description: "核对微信、支付宝与银行卡流水，找出重复扣款和待确认的账单"
+  default_prompt: "用 $fangcuntai-bookkeeping 核对这两行收据，只列出待记金额。订单 001 买菜 58 元，订单 001 买菜 58 元。"

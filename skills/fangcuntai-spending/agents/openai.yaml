@@ -1,0 +1,4 @@
+interface:
+  display_name: "方寸台 · 开销复盘"
+  short_description: "按账期解释家庭开销变化，找出影响结余最大的类别和一次性支出"
+  default_prompt: "用 $fangcuntai-spending 只看这组数据，解释支出差额。上月餐饮 1200、交通 300，本月餐饮 980、交通 360、眼镜 680，单位元。"

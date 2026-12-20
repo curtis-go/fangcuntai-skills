@@ -1,0 +1,4 @@
+interface:
+  display_name: "方寸台 · 今日学习"
+  short_description: "把班级群消息拆成作业，保留更正和跨天要求，核对后存入家庭合集"
+  default_prompt: "用 $fangcuntai-study 把这条班级通知整理成清单，先不保存。数学练习册第 14 页改为第 15 页，今晚家长签字。"
