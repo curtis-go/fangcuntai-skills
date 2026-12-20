@@ -2,7 +2,7 @@
 
 Turn a school message into a homework checklist, make a read-along card, or explain a jump in household spending. Each of these five open-source Agent Skills can work with material you paste. Connect Fangcuntai MCP 1.7.0 to use the same study tasks, ledger and notes as the mobile app.
 
-[简体中文](README.md) · [Fangcuntai](https://www.fangcuntai.com/en/) · [Desktop setup guide](https://www.fangcuntai.com/en/posts/desktop-assistant-mcp/) · [MCP on npm](https://www.npmjs.com/package/@fangcuntai/fangcuntai-mcp)
+[简体中文](README.md) · [Desktop setup guide](https://www.fangcuntai.com/en/posts/desktop-assistant-mcp/) · [MCP on npm](https://www.npmjs.com/package/@fangcuntai/fangcuntai-mcp)
 
 ## Try a school message
 
@@ -72,9 +72,9 @@ Alternatively, copy individual folders from `skills/` into `~/.agents/skills/` f
 | Review spending | View transactions for details and View stats for summaries |
 | Save entries or notes | Add / delete entries or Write notes. Select both for linking |
 
-**Study attachments** require available shared family storage. Add `"FANGCUNTAI_STUDY_DIR": "/Users/me/Study"` to `env` using the absolute path to a dedicated folder. Refer to regular image, audio and video files by relative path. Text tasks need no folder. Family members with study access can see collections and attachments.
+**Study attachments.** To upload images, audio or video, add `"FANGCUNTAI_STUDY_DIR": "/Users/me/Study"` to `env` using the absolute path to a dedicated folder. Refer to files by relative path. Text tasks need no folder. Family members with study access can see collections and attachments.
 
-**Confirmation and credits**. Review changes before saving. Image OCR, audio transcription and Chinese reference translations of English transcripts can use the family owner's credits. Each requires separate approval. Revoke access any time in the app.
+**Confirmation.** The assistant shows a preview and asks for your approval before saving. Image OCR, audio transcription and reference translation each require separate approval. You can revoke access at any time in the app.
 
 ## Contribute
 
