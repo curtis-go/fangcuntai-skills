@@ -25,9 +25,9 @@ license: MIT
 
 用户问余额时用 `get_credit_balance` 查询当前账号，按返回的归属说明，计费以目标家庭主账号为准。
 
-两类操作都需要 `read:study` 和 `write:study`。先用 `get_write_lock_status` 检查写锁。上锁时说明解锁用途，用户同意后才调用 `unlock_writes(user_acknowledged=true)`。解锁不代表已确认写入。
+两类操作都需要 `read:study` 和 `write:study`。用户明确要求改动后直接生成预览，只在展示具体改动后询问一次。
 
 1. 用户明确要在方寸台发起识别或生成参考翻译时，调用 `prepare_study_recognition`，传 `asset_id` 和 `action`。图片用 `ocr`，音频用 `transcribe`，已有就绪英文转写生成中文参考翻译用 `translate`。每个动作单独展示家庭、任务、文件和 `summary.billing`，说明可能消耗家庭主账号积分。**等待用户对此次消费明确同意**，再调用 `confirm_study_recognition(confirm_token, user_acknowledged=true)`。转写提交后仅查询进度，完成后再处理翻译。不要为视频发起转写或为图片发起翻译。
-2. 用户明确要把纠错写回时，先取最新原文，展示逐处差异。用 `prepare_study_write` 的 `change`，图片传 `action=update_ocr`、`asset_id` 和完整 `text`。音频就绪后传 `action=update_transcript`、`asset_id`、`segments`（原句索引 `index` 和 `text`）。保留原句顺序与时间轴。只改原文时省略 `translations`。该字段会覆盖整段译文，修改前先合并已有译文，提交以索引字符串为键的完整映射。展示写入摘要并等待单独确认，再调 `confirm_study_write(confirm_token, user_acknowledged=true)`。
+2. 用户明确要把纠错写回时，先取最新原文。用 `prepare_study_write` 的 `change`，图片传 `action=update_ocr`、`asset_id` 和完整 `text`。音频就绪后传 `action=update_transcript`、`asset_id`、`segments`（原句索引 `index` 和 `text`）。保留原句顺序与时间轴。只改原文时省略 `translations`。该字段会覆盖整段译文，修改前先合并已有译文，提交以索引字符串为键的完整映射。一起展示逐处差异和写入摘要，等待用户确认，再调 `confirm_study_write(confirm_token, user_acknowledged=true)`。
 
-确认前用 `get_active_workspace` 复核目标。确认码仅在当前会话同一家庭下用一次，约两分钟有效。过期、切换家庭或内容变化须重新预览并征得同意。结果不明先核对，避免重复提交。用户要求重新上锁时，说明会清空全部待确认操作并调用 `lock_writes`。回执区分已提交、识别完成和校正已保存。
+确认前用 `get_active_workspace` 复核目标。确认码仅在当前会话同一家庭下用一次，约两分钟有效。过期、切换家庭或内容变化须重新预览并征得同意。结果不明先核对，避免重复提交。用户要求上锁时调用 `lock_writes` 作废全部预览。只有用户明确要求解除手动锁时才调用 `unlock_writes(user_acknowledged=true)`。旧版 MCP 若要求先解锁，提示更新至 1.9.0 或更高版本。回执区分已提交、识别完成和校正已保存。

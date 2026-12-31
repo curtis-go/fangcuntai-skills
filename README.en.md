@@ -1,6 +1,6 @@
 # Fangcuntai Skills
 
-Turn a school message into a homework checklist, make a read-along card, or explain a jump in household spending. Each of these five open-source Agent Skills can work with material you paste. Connect Fangcuntai MCP 1.7.0 to use the same study tasks, ledger and notes as the mobile app.
+Turn a school message into a homework checklist, make a read-along card, or explain a jump in household spending. Each of these five open-source Agent Skills can work with material you paste. Connect Fangcuntai MCP 1.9.0 to use the same study tasks, ledger and notes as the mobile app.
 
 [简体中文](README.md) · [Desktop setup guide](https://www.fangcuntai.com/en/posts/desktop-assistant-mcp/) · [MCP on npm](https://www.npmjs.com/package/@fangcuntai/fangcuntai-mcp)
 
@@ -25,7 +25,7 @@ With MCP connected, try “The year is 2026. Check Sam’s collection for duplic
 | [Reading practice](skills/fangcuntai-reading/SKILL.md) | Make a read-along card from the Unit 3 audio. Check for an existing transcript and translation first. |
 | [Spending review](skills/fangcuntai-spending/SKILL.md) | Last month we spent 1200 on food and 300 on transit. This month it was 980, 360 and 680 for glasses. Why did spending rise? |
 | [Bookkeeping](skills/fangcuntai-bookkeeping/SKILL.md) | Reconcile my wallet and bank statements by order ID. Flag uncertain matches. |
-| [Family notes](skills/fangcuntai-notes/SKILL.md) | Turn our renovation chat into a private checklist and link it to the kitchen deposit. |
+| [Family notes](skills/fangcuntai-notes/SKILL.md) | Group the renovation note by room, highlight delivery dates and check off the paid deposit. Show me a preview first. |
 
 ## Install
 
@@ -55,7 +55,7 @@ Alternatively, copy individual folders from `skills/` into `~/.agents/skills/` f
   "mcpServers": {
     "fangcuntai": {
       "command": "npx",
-      "args": ["-y", "@fangcuntai/fangcuntai-mcp@1.7.0"],
+      "args": ["-y", "@fangcuntai/fangcuntai-mcp@1.9.0"],
       "env": {
         "FANGCUNTAI_API": "https://api-service.fangcuntai.com",
         "FANGCUNTAI_TOKEN": "hm_at_REPLACE_ME"
@@ -72,9 +72,9 @@ Alternatively, copy individual folders from `skills/` into `~/.agents/skills/` f
 | Review spending | View transactions for details and View stats for summaries |
 | Save entries or notes | Add / delete entries or Write notes. Select both for linking |
 
-**Study attachments.** To upload images, audio or video, add `"FANGCUNTAI_STUDY_DIR": "/Users/me/Study"` to `env` using the absolute path to a dedicated folder. Refer to files by relative path. Text tasks need no folder. Family members with study access can see collections and attachments.
+**Study attachments.** To upload images, audio, video or PDFs, add `"FANGCUNTAI_STUDY_DIR": "/Users/me/Study"` to `env` using the absolute path to a dedicated folder. Refer to files by relative path. Each file can be up to 50 MB. Text tasks need no folder. Family members with study access can see collections and attachments.
 
-**Confirmation.** The assistant shows a preview and asks for your approval before saving. Image OCR, audio transcription and reference translation each require separate approval. You can revoke access at any time in the app.
+**Confirmation.** The assistant shows a preview and asks for your approval once before saving. Image OCR, audio transcription and reference translation each require separate approval. You can revoke access at any time in the app.
 
 ## Contribute
 

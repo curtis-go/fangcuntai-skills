@@ -1,4 +1,4 @@
 interface:
   display_name: "方寸台 · 家庭记事"
-  short_description: "将家人聊天整理成约定和待办，按可见范围保存记事并关联账单"
+  short_description: "新建或编辑家庭记事，排版、标重点、勾选待办并关联账单"
   default_prompt: "用 $fangcuntai-notes 把这段话整理成家庭清单。周六去露营，车订好了，爸爸带帐篷，谁带水还没定。"

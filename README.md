@@ -1,6 +1,6 @@
 # 方寸台 Skills
 
-把班级群里改了两次的作业理成一张清单，给孩子做跟读卡，或查清这个月家里多花的 520 元去了哪里。五个开源 Agent Skills 可以单独安装，直接处理你贴出的材料。接上方寸台 MCP 1.7.0 后，还能和手机共用今日学习、记账本和记事本。
+把班级群里改了两次的作业理成一张清单，给孩子做跟读卡，或查清这个月家里多花的 520 元去了哪里。五个开源 Agent Skills 可以单独安装，直接处理你贴出的材料。接上方寸台 MCP 1.9.0 后，还能和手机共用今日学习、记账本和记事本。
 
 [English](README.en.md) · [桌面助手安装教程](https://www.fangcuntai.com/posts/desktop-assistant-mcp/) · [MCP on npm](https://www.npmjs.com/package/@fangcuntai/fangcuntai-mcp)
 
@@ -25,7 +25,7 @@
 | [课文跟读](skills/fangcuntai-reading/SKILL.md) | 把 Unit 3 的音频做成逐句跟读卡。先查已有转写和译文，缺的先告诉我。 |
 | [开销复盘](skills/fangcuntai-spending/SKILL.md) | 上月餐饮 1200、交通 300。本月餐饮 980、交通 360、眼镜 680。怎么吃得省了，反而多花了？ |
 | [记账与对账](skills/fangcuntai-bookkeeping/SKILL.md) | 这份微信账单和银行卡流水有重叠。按订单号查重，拿不准的单列。 |
-| [家庭记事](skills/fangcuntai-notes/SKILL.md) | 把装修群的约定整理成待办，存为仅自己可见的记事，挂到橱柜定金那笔账上。 |
+| [家庭记事](skills/fangcuntai-notes/SKILL.md) | 把《装修约定》按房间分节，高亮交付日期，勾选已付定金的待办。先看修改预览。 |
 
 ## 安装
 
@@ -55,7 +55,7 @@ npx skills add curtis-go/fangcuntai-skills --skill fangcuntai-study fangcuntai-r
   "mcpServers": {
     "fangcuntai": {
       "command": "npx",
-      "args": ["-y", "@fangcuntai/fangcuntai-mcp@1.7.0"],
+      "args": ["-y", "@fangcuntai/fangcuntai-mcp@1.9.0"],
       "env": {
         "FANGCUNTAI_API": "https://api-service.fangcuntai.com",
         "FANGCUNTAI_TOKEN": "hm_at_REPLACE_ME"
@@ -72,9 +72,9 @@ npx skills add curtis-go/fangcuntai-skills --skill fangcuntai-study fangcuntai-r
 | 查账、对账、分析 | 查明细勾查询账单，查汇总勾查看统计 |
 | 记账、写记事、关联两者 | 按需勾记一笔 / 删除、写记事。关联时两项都要勾 |
 
-**学习附件**　上传图片、音频或视频时，在 `env` 中添加 `"FANGCUNTAI_STUDY_DIR": "/Users/me/学习材料"`，改为专用目录的绝对路径。对话中只给目录内的相对路径。纯文字任务无需配置目录。合集和附件对有学习权限的家庭成员可见。
+**学习附件**　上传图片、音频、视频或 PDF 时，在 `env` 中添加 `"FANGCUNTAI_STUDY_DIR": "/Users/me/学习材料"`，改为专用目录的绝对路径。对话中只给目录内的相对路径，每个文件最大 50 MB。纯文字任务无需配置目录。合集和附件对有学习权限的家庭成员可见。
 
-**操作确认**　保存前，助手会展示内容并等你确认。图片识别、音频转写和参考翻译分别需要你确认。你可以随时在 App 中撤销桌面助手令牌。
+**操作确认**　助手直接展示改动，保存前只问你一次。图片识别、音频转写和参考翻译分别需要你确认。你可以随时在 App 中撤销桌面助手令牌。
 
 ## 参与改进
 

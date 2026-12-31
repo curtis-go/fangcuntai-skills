@@ -18,7 +18,7 @@ license: MIT
 
 ## 用户要求改动账本时
 
-核对 `write:ledger` 和 `can_write`。先用 `get_write_lock_status` 检查写锁。上锁时说明解锁用途，用户同意后才调用 `unlock_writes(user_acknowledged=true)`。解锁不代表已确认写入。按操作选一对工具：
+核对 `write:ledger` 和 `can_write`。用户明确要求改动后直接生成预览，只在展示具体改动后询问一次。按操作选一对工具：
 
 | 请求 | 预览 | 确认 |
 |---|---|---|
@@ -27,6 +27,6 @@ license: MIT
 | 移入回收站 | `prepare_delete_ledger_entry`，先定位唯一一笔 | `confirm_delete_ledger_entry` |
 | 永久清空 | 只在明确要求清空账本回收站时用 `prepare_empty_ledger_trash`，强调不可恢复及影响范围 | `confirm_empty_ledger_trash` |
 
-逐笔展示 `summary` 和家庭、账本、日期、金额、操作前后差异，**等用户明确同意展示的操作**，再把对应 `confirm_token` 传给确认工具。确认前用 `get_active_workspace` 复核目标。确认码仅在当前会话同一家庭下用一次，约两分钟有效。过期、切换家庭或内容变化须重新预览并征得同意。结果不明先核对，避免重复提交。用户要求重新上锁时，说明会清空全部待确认操作并调用 `lock_writes`。多笔按回执分别列出已完成、跳过、待核实，首个异常就停。
+同一批账单合并成一份预览，逐笔展示 `summary` 和家庭、账本、日期、金额、操作前后差异，**等用户明确同意展示的操作**，再把对应 `confirm_token` 传给确认工具。确认前用 `get_active_workspace` 复核目标。确认码仅在当前会话同一家庭下用一次，约两分钟有效。过期、切换家庭或内容变化须重新预览并征得同意。结果不明先核对，避免重复提交。用户要求上锁时调用 `lock_writes` 作废全部预览。只有用户明确要求解除手动锁时才调用 `unlock_writes(user_acknowledged=true)`。旧版 MCP 若要求先解锁，提示更新至 1.9.0 或更高版本。多笔按回执分别列出已完成、跳过、待核实，首个异常就停。
 
 有 `read:ledger` 时，改账先用 `get_ledger_entry` 核对。只有写权限时须有明确的账单 ID 并核对预览。仅能改最近一个月内添加的记录，收入和支出不能互改。恢复误删时用 `list_ledger_trash` 定位，展示目标征得明确同意后再用 `restore_ledger_entry`，该工具调用即恢复。
