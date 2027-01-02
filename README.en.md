@@ -29,7 +29,7 @@ With MCP connected, try “The year is 2026. Check Sam’s collection for duplic
 
 ## Install
 
-Run these commands to preview the skills on GitHub and install all five for your Codex user account.
+These commands track the `main` branch on GitHub. The first lists available skills and the second installs all five for your Codex user account.
 
 ```bash
 npx skills add curtis-go/fangcuntai-skills --list
@@ -43,6 +43,27 @@ npx skills add curtis-go/fangcuntai-skills --skill fangcuntai-study fangcuntai-r
 ```
 
 Alternatively, copy individual folders from `skills/` into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. Start a new session and select a skill or describe the task. The instructions are written in Chinese and ask the assistant to reply in your language.
+
+## Versions and updates
+
+All five skills share one version and can be installed individually. See [GitHub Releases](https://github.com/curtis-go/fangcuntai-skills/releases) for tagged versions and the [changelog](CHANGELOG.md) for changes and MCP requirements. Working with pasted material requires no MCP server.
+
+| Skills version | Minimum MCP version for mobile access |
+|---|---|
+| `v1.0.0` | `1.9.0` |
+
+To pin a release, append its tag to the repository name. Run the command again with a different tag to upgrade or roll back. Replace `'*'` with `fangcuntai-study` to install only the study planner.
+
+```bash
+npx skills add curtis-go/fangcuntai-skills@v1.0.0 --skill '*' --agent codex -g
+```
+
+If you installed from `main` above, check for updates and update just the Fangcuntai skills installed for your user account. For manual installations, copy the complete skill folders again.
+
+```bash
+npx skills check -g --source curtis-go/fangcuntai-skills
+npx skills update -g --source curtis-go/fangcuntai-skills
+```
 
 ## Connect the mobile app
 

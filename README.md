@@ -29,7 +29,7 @@
 
 ## 安装
 
-从 GitHub 直接安装。第一行列出技能，第二行将五个技能安装到当前用户的 Codex。
+以下命令跟随 GitHub 的 `main` 分支。第一行列出技能，第二行将五个技能安装到当前用户的 Codex。
 
 ```bash
 npx skills add curtis-go/fangcuntai-skills --list
@@ -43,6 +43,27 @@ npx skills add curtis-go/fangcuntai-skills --skill fangcuntai-study fangcuntai-r
 ```
 
 也可以把 `skills/` 下想用的完整子目录复制到客户端的技能目录，例如 `~/.agents/skills/`（Codex）或 `~/.claude/skills/`（Claude Code）。新开会话，按客户端的调用方式选择技能，或直接描述任务。
+
+## 版本与更新
+
+五个技能共用一个版本号，可以单独安装。每个正式版都有 [GitHub Release](https://github.com/curtis-go/fangcuntai-skills/releases)，[更新日志](CHANGELOG.md) 列出改动和连接手机所需的最低 MCP 版本。直接处理粘贴的材料无需 MCP。
+
+| Skills 版本 | 连接手机所需的最低 MCP 版本 |
+|---|---|
+| `v1.0.0` | `1.9.0` |
+
+要固定版本，在仓库名后加上标签。升级或回退时，换成目标标签再运行一次。把 `'*'` 换成 `fangcuntai-study` 就只安装今日学习。
+
+```bash
+npx skills add curtis-go/fangcuntai-skills@v1.0.0 --skill '*' --agent codex -g
+```
+
+如果按上面的 `main` 分支命令安装，可以检查并更新当前用户已安装的方寸台技能。手动复制的技能请重新复制完整目录。
+
+```bash
+npx skills check -g --source curtis-go/fangcuntai-skills
+npx skills update -g --source curtis-go/fangcuntai-skills
+```
 
 ## 连接手机上的方寸台
 
